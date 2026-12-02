@@ -12,7 +12,6 @@
 % 'handleNeg' (Optional) may be either 'level' or 'zero'
 
 % Copyright (C) 2023 Trevor S. Smith
-% Drexel University College of Medicine
 % 
 % This program is free software: you can redistribute it and/or modify
 % it under the terms of the GNU General Public License as published by

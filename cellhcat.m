@@ -38,7 +38,7 @@
 % LEVEL = 3; Nonlinear Offset + Filter ( Maintain stationarity); 
 
 % Copyright (C) 2023
-% [Redacted for Double-Blind Review]
+% Trevor S. Smith
 % 
 % This program is free software: you can redistribute it and/or modify
 % it under the terms of the GNU General Public License as published by
