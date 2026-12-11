@@ -39,7 +39,7 @@ switch ndims(xt2)
         if OP_DIM == 1 % columns; 
             mag(1,nan_LI) = nan; 
         elseif OP_DIM == 2
-            mag(nan_li,1) = nan; 
+            mag(nan_LI,1) = nan; 
         end
     case 3
         % Check this!

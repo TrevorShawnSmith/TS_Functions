@@ -24,15 +24,32 @@ end
 
 maxV = max(arr); 
 
+OLD = 0; 
+if isMATLABReleaseOlderThan("R2022a")
+    OLD = 1; 
+end
+
 fig = figure; 
 for zz = 1:sz_Z
     imagesc(u_arr(:,:,zz)); 
     colormap parula; 
-    if minArr > 0 
-        clim([0, 255]);
+    
+    if OLD
+         if minArr > 0
+            % uint8
+            caxis([0, 255]);
+         else
+            % int8
+            caxis([-128, 127]); 
+        end       
     else
-        clim([-128, 127]); 
-        1; 
+        if minArr > 0 
+            % uint8
+            clim([0, 255]);
+        else 
+            % int8
+            clim([-128, 127]); 
+        end
     end
     frame = getframe(fig); 
     im{zz} = frame2im(frame); 

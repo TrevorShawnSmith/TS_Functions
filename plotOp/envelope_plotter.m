@@ -42,8 +42,15 @@ end
 % Ensure yDelta is the same size as y
 if size(yDelta,1) ~= size(y,1)
     warning('y\Delta length mismatch. Truncating or padding with zeros.');
-    yDelta = padarray(yDelta(:), abs(length(y) - length(yDelta)), 0, 'post');
-    yDelta = yDelta(1:size(y,1));
+    if size(y,1) > size(yDelta,1)
+        yTmp = 0*y; 
+        yTmp(1:numel(yDelta),:) = yDelta; 
+    else
+        yTmp = yDelta(1:size(y,1),:); 
+    end
+    yDelta = yTmp; 
+    %yDelta = padarray(yDelta(:), abs(length(y) - length(yDelta)), 0, 'post');
+    %yDelta = yDelta(1:size(y,1));
 end
 
 % Compute upper and lower bounds

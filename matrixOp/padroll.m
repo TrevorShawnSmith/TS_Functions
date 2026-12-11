@@ -70,7 +70,7 @@ switch METHOD
 
     case 'reflect'
         pad0 = fliplr(xt(:,1:padPts)); 
-        pad1 = fliplr(xt(:,end-ptPts+1)); 
+        pad1 = fliplr(xt(:,end-padPts+1)); 
     case {'nan', 'nanpad'}
         pad0 = nan(szY, padPts); 
         pad1 = nan(szY, padPts); 
