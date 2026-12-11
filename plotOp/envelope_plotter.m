@@ -20,9 +20,21 @@ arguments
     vars.cArr = []; % color Array;  
 end
 
+% __>> Add handling here for multiple plots. 
+
+if ~(size(y,1) == size(x,1))
+    error("Unmatched X,Y coordinate lengths to envelope_plotter.m. Check inputs"); 
+end
+%{
 y = y(:); 
 yDelta = yDelta(:); 
 x = x(:); 
+%}
+if size(y,2) > 1 && size(x,2) == 1
+    % copy; 
+    x = repmat(x, 1, size(y,2)); 
+end
+
 
 FIT_ALPHA = 0; 
 if size(vars.cArr,2) == 4
